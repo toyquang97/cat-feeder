@@ -6,7 +6,7 @@ Smart Feeder Pro interface simulator.
 
 Open `cat feeder.html` directly in a browser. It is a self-contained build and does not require installation or a local server.
 
-The simulator stores schedules, cat profiles, intake, history, care status, audio, network, calibration, and drawer speed in browser `localStorage`.
+The simulator stores schedules, cat profiles, device activity, history, care status, audio, network, calibration, and drawer speed in browser `localStorage`.
 
 ## Build
 

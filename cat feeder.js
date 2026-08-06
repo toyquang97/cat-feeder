@@ -21,16 +21,16 @@ import {
   Gauge,
 } from 'lucide-react';
 
-const STORAGE_KEY = 'smart-pet-feeder-state-v2';
+const STORAGE_KEY = 'smart-pet-feeder-state-v3';
 const AMOUNTS = ['1/16', '1/8', '1/4', '1/2', '1'];
-const AMOUNT_GRAMS = { '1/16': 8, '1/8': 15, '1/4': 25, '1/2': 50, '1': 100 };
+const AMOUNT_UNITS = { '1/16': 1, '1/8': 2, '1/4': 4, '1/2': 8, '1': 16 };
 const DRAWER_SPEEDS = [
   { label: 'SLOW', openMs: 2500, closeMs: 2800 },
   { label: 'NORMAL', openMs: 1500, closeMs: 1800 },
   { label: 'FAST', openMs: 900, closeMs: 1200 },
 ];
-const INFO_ITEMS = ['STATUS', 'CATS', 'INTAKE', 'HISTORY', 'ALERTS', 'CARE'];
-const INFO_SCREENS = ['info_status', 'info_cats', 'info_intake', 'info_history', 'info_alerts', 'info_care'];
+const INFO_ITEMS = ['STATUS', 'CATS', 'TODAY', 'HISTORY', 'ALERTS', 'CARE'];
+const INFO_SCREENS = ['info_status', 'info_cats', 'info_today', 'info_history', 'info_alerts', 'info_care'];
 const DEVICE_ITEMS = ['DRAWER SPEED', 'CALIBRATION', 'NETWORK', 'DEVICE INFO'];
 
 const dateKey = (date) => {
@@ -56,17 +56,16 @@ const createDefaultState = () => ({
     { id: 4, h: 22, m: 0, amount: '1/4', enabled: false },
   ],
   cats: [
-    { id: 'CAT-01', name: 'MILO', dailyLimit: 120, eatenToday: 62, lastSeen: '07:14' },
+    { id: 'CAT-01', name: 'MILO', accessToday: 1, lastSeen: '07:14' },
   ],
   feedHistory: [
-    { id: 'seed-1', date: shiftedDateKey(0), time: '07:14', source: 'RFID', detail: 'MILO ATE', amount: 12, status: 'OK' },
-    { id: 'seed-2', date: shiftedDateKey(0), time: '07:00', source: 'SCHEDULE', detail: 'DISPENSE', amount: 50, status: 'OK' },
-    { id: 'seed-3', date: shiftedDateKey(-1), time: '18:00', source: 'SCHEDULE', detail: 'DISPENSE', amount: 50, status: 'OK' },
-    { id: 'seed-4', date: shiftedDateKey(-1), time: '12:25', source: 'MANUAL', detail: 'DISPENSE', amount: 25, status: 'OK' },
-    { id: 'seed-5', date: shiftedDateKey(-1), time: '07:12', source: 'RFID', detail: 'MILO ATE', amount: 10, status: 'OK' },
+    { id: 'seed-1', date: shiftedDateKey(0), time: '07:14', source: 'RFID', detail: 'MILO ACCESSED', amount: '', status: 'OK' },
+    { id: 'seed-2', date: shiftedDateKey(0), time: '07:00', source: 'SCHEDULE', detail: 'DISPENSE', amount: '1/2 CUP', portionUnits: 8, status: 'OK' },
+    { id: 'seed-3', date: shiftedDateKey(-1), time: '18:00', source: 'SCHEDULE', detail: 'DISPENSE', amount: '1/2 CUP', portionUnits: 8, status: 'OK' },
+    { id: 'seed-4', date: shiftedDateKey(-1), time: '12:25', source: 'MANUAL', detail: 'DISPENSE', amount: '1/4 CUP', portionUnits: 4, status: 'OK' },
+    { id: 'seed-5', date: shiftedDateKey(-1), time: '07:12', source: 'RFID', detail: 'MILO ACCESSED', amount: '', status: 'OK' },
   ],
   foodLevel: 68,
-  bowlWeight: 24,
   motorCycles: 1248,
   drawerSpeedIndex: 1,
   audioSettings: { volume: 80, beep: true, hasRecording: false },
@@ -76,7 +75,7 @@ const createDefaultState = () => ({
   lastClean: shiftedDateKey(-3),
   lastRefill: shiftedDateKey(-1),
   foodExpiry: shiftedDateKey(25),
-  intakeDate: shiftedDateKey(0),
+  activityDate: shiftedDateKey(0),
 });
 
 const loadPersistentState = () => {
@@ -91,9 +90,9 @@ const loadPersistentState = () => {
       audioSettings: { ...defaults.audioSettings, ...saved.audioSettings },
       network: { ...defaults.network, ...saved.network, status: 'connected' },
     };
-    if (merged.intakeDate !== dateKey(new Date())) {
-      merged.cats = merged.cats.map((cat) => ({ ...cat, eatenToday: 0 }));
-      merged.intakeDate = dateKey(new Date());
+    if (merged.activityDate !== dateKey(new Date())) {
+      merged.cats = merged.cats.map((cat) => ({ ...cat, accessToday: 0 }));
+      merged.activityDate = dateKey(new Date());
     }
     return merged;
   } catch {
@@ -198,9 +197,8 @@ const SmartPetFeederLandscape = () => {
   const [cats, setCats] = useState(initialState.cats);
   const [feedHistory, setFeedHistory] = useState(initialState.feedHistory);
   const [foodLevel, setFoodLevel] = useState(initialState.foodLevel);
-  const [bowlWeight, setBowlWeight] = useState(initialState.bowlWeight);
   const [motorCycles, setMotorCycles] = useState(initialState.motorCycles);
-  const [intakeDate, setIntakeDate] = useState(initialState.intakeDate);
+  const [activityDate, setActivityDate] = useState(initialState.activityDate);
   const [lastClean, setLastClean] = useState(initialState.lastClean);
   const [lastRefill, setLastRefill] = useState(initialState.lastRefill);
   const [foodExpiry] = useState(initialState.foodExpiry);
@@ -232,14 +230,18 @@ const SmartPetFeederLandscape = () => {
   const deviceListRef = useRef(null);
   const historyListRef = useRef(null);
   const queuedDrawerRef = useRef(false);
-  const bowlWeightRef = useRef(initialState.bowlWeight);
   const clockRef = useRef(new Date());
-  const manualFeedGramsRef = useRef(0);
+  const manualFeedPortionRef = useRef('1/4');
 
   const formatTime = (date) => date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
   const formatYear = (date) => date.toLocaleDateString('en-GB', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
   const selectedCat = cats[Math.min(infoCatIndex, Math.max(0, cats.length - 1))] || null;
   const nextMeal = getNextMeal(schedules, systemTime);
+  const todayEvents = feedHistory.filter((item) => item.date === dateKey(systemTime));
+  const todayDispenses = todayEvents.filter((item) => item.detail === 'DISPENSE');
+  const todayAccesses = todayEvents.filter((item) => item.detail.endsWith('ACCESSED'));
+  const todayDenied = todayEvents.filter((item) => item.status === 'DENIED');
+  const latestTodayEvent = todayEvents[0] || null;
   const cleanAge = Math.max(0, daysFrom(lastClean, systemTime));
   const refillAge = Math.max(0, daysFrom(lastRefill, systemTime));
   const expiryDays = -daysFrom(foodExpiry, systemTime);
@@ -265,35 +267,29 @@ const SmartPetFeederLandscape = () => {
       date: dateKey(stamp),
       time: timeKey(stamp),
       status: 'OK',
-      amount: 0,
+      amount: '',
       ...entry,
     };
     setFeedHistory((items) => [item, ...items].slice(0, 40));
   };
 
-  const recordDispense = (source, grams) => {
-    setBowlWeight((value) => {
-      const next = Math.min(250, value + grams);
-      bowlWeightRef.current = next;
-      return next;
-    });
-    setFoodLevel((value) => Math.max(0, Math.round((value * 12 - grams) / 12)));
+  const recordDispense = (source, portion) => {
+    const portionUnits = AMOUNT_UNITS[portion] || 0;
+    const estimatedPercent = (portionUnits / 16 / 12) * 100;
+    setFoodLevel((value) => Math.max(0, Math.round(value - estimatedPercent)));
     setMotorCycles((value) => value + 1);
-    addHistory({ source, detail: 'DISPENSE', amount: grams });
+    addHistory({ source, detail: 'DISPENSE', amount: `${portion} CUP`, portionUnits });
   };
 
-  const recordIntake = (cardId, requestedGrams = 12) => {
-    const consumed = Math.min(requestedGrams, bowlWeightRef.current);
+  const recordAccess = (cardId) => {
     const stamp = clockRef.current;
     let catName = cardId;
     setCats((items) => items.map((cat) => {
       if (cat.id !== cardId) return cat;
       catName = cat.name;
-      return { ...cat, eatenToday: cat.eatenToday + consumed, lastSeen: timeKey(stamp) };
+      return { ...cat, accessToday: (cat.accessToday || 0) + 1, lastSeen: timeKey(stamp) };
     }));
-    bowlWeightRef.current = Math.max(0, bowlWeightRef.current - consumed);
-    setBowlWeight(bowlWeightRef.current);
-    addHistory({ source: 'RFID', detail: `${catName} ${consumed ? 'ATE' : 'EMPTY'}`, amount: consumed, status: consumed ? 'OK' : 'EMPTY' });
+    addHistory({ source: 'RFID', detail: `${catName} ACCESSED`, status: 'OK' });
   };
 
   useEffect(() => {
@@ -302,7 +298,6 @@ const SmartPetFeederLandscape = () => {
       cats,
       feedHistory,
       foodLevel,
-      bowlWeight,
       motorCycles,
       drawerSpeedIndex,
       audioSettings,
@@ -312,14 +307,14 @@ const SmartPetFeederLandscape = () => {
       lastClean,
       lastRefill,
       foodExpiry,
-      intakeDate,
+      activityDate,
     };
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
     } catch {
       // Some browsers disable storage for directly opened file:// pages.
     }
-  }, [schedules, cats, feedHistory, foodLevel, bowlWeight, motorCycles, drawerSpeedIndex, audioSettings, network, calibrated, lastCalibration, lastClean, lastRefill, foodExpiry, intakeDate]);
+  }, [schedules, cats, feedHistory, foodLevel, motorCycles, drawerSpeedIndex, audioSettings, network, calibrated, lastCalibration, lastClean, lastRefill, foodExpiry, activityDate]);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -346,16 +341,16 @@ const SmartPetFeederLandscape = () => {
 
   useEffect(() => {
     const today = dateKey(systemTime);
-    if (today !== intakeDate) {
-      setCats((items) => items.map((cat) => ({ ...cat, eatenToday: 0 })));
-      setIntakeDate(today);
+    if (today !== activityDate) {
+      setCats((items) => items.map((cat) => ({ ...cat, accessToday: 0 })));
+      setActivityDate(today);
     }
     const minute = `${today}-${timeKey(systemTime)}`;
     if (lastScheduleRunRef.current === minute) return;
     lastScheduleRunRef.current = minute;
     schedules
       .filter((item) => item.enabled && item.h === systemTime.getHours() && item.m === systemTime.getMinutes())
-      .forEach((item) => recordDispense('SCHEDULE', AMOUNT_GRAMS[item.amount]));
+      .forEach((item) => recordDispense('SCHEDULE', item.amount));
   }, [systemTime, schedules]);
 
   useEffect(() => {
@@ -389,7 +384,7 @@ const SmartPetFeederLandscape = () => {
         later(() => {
           setRfidStatus('feeding');
           later(() => {
-            recordIntake('CAT-01', 12);
+            recordAccess('CAT-01');
             setRfidStatus('closing');
             later(() => {
               setRfidStatus('idle');
@@ -552,8 +547,7 @@ const SmartPetFeederLandscape = () => {
       case 'main': handleMainScreen(button); break;
       case 'setup_menu': handleSetupMenu(button); break;
       case 'info_menu': handleInfoMenu(button); break;
-      case 'info_cats':
-      case 'info_intake': handleCatInfo(button); break;
+      case 'info_cats': handleCatInfo(button); break;
       case 'info_history': handleHistory(button); break;
       case 'info_care': handleCare(button); break;
       case 'feeding_list': handleFeedingList(button); break;
@@ -850,7 +844,7 @@ const SmartPetFeederLandscape = () => {
       const newId = detectedCardId;
       setCats((items) => items.some((cat) => cat.id === newId) ? items : [
         ...items,
-        { id: newId, name: `CAT ${items.length + 1}`, dailyLimit: 100, eatenToday: 0, lastSeen: '--:--' },
+        { id: newId, name: `CAT ${items.length + 1}`, accessToday: 0, lastSeen: '--:--' },
       ]);
       addHistory({ source: 'RFID', detail: `${newId} ADDED`, amount: 0 });
       setRfidStatus('authorized');
@@ -871,7 +865,7 @@ const SmartPetFeederLandscape = () => {
     if (button === 'down') setCursor((value) => (value + 1) % AMOUNTS.length);
     if (button !== 'dispense') return;
 
-    manualFeedGramsRef.current = AMOUNT_GRAMS[AMOUNTS[cursor]];
+    manualFeedPortionRef.current = AMOUNTS[cursor];
     setManualFeedStep(1);
     setFeedProgress(0);
     setFeedProcessStep('DISPENSING');
@@ -887,7 +881,7 @@ const SmartPetFeederLandscape = () => {
         later(() => {
           setFeedProgress(100);
           setFeedProcessStep('DONE');
-          recordDispense('MANUAL', manualFeedGramsRef.current);
+          recordDispense('MANUAL', manualFeedPortionRef.current);
           later(() => {
             setManualFeedStep(0);
             if (queuedDrawerRef.current) {
@@ -972,7 +966,7 @@ const SmartPetFeederLandscape = () => {
                     {INFO_ITEMS.map((item, index) => (
                       <div key={item} className={`border flex flex-col items-center justify-center font-bold transition-all ${cursor === index ? 'border-blue-600 bg-blue-50 text-blue-800 border-2 relative z-10 shadow-inner' : 'bg-white text-slate-900 border-slate-200'}`}>
                         <InfoIcon index={index} />
-                        <span className="text-xs mt-0.5 font-black">{item}</span>
+                        <span className="text-[10px] mt-0.5 uppercase font-bold">{item}</span>
                       </div>
                     ))}
                   </div>
@@ -983,10 +977,10 @@ const SmartPetFeederLandscape = () => {
                 <div className="flex-1 flex flex-col bg-white h-full">
                   <ScreenHeader title="STATUS" leftGuide="" />
                   <div className="flex-1 grid grid-cols-2 gap-1 p-1">
-                    <div className="border rounded bg-slate-50 flex items-center justify-between px-5"><span className="text-xs font-bold text-slate-500">FOOD</span><span className={`text-2xl font-black ${foodLevel <= 20 ? 'text-red-600' : 'text-green-600'}`}>{foodLevel}%</span></div>
-                    <div className="border rounded bg-slate-50 flex items-center justify-between px-5"><span className="text-xs font-bold text-slate-500">BOWL</span><span className="text-2xl font-black">{bowlWeight}g</span></div>
-                    <div className="border rounded bg-slate-50 flex items-center justify-between px-5"><span className="text-xs font-bold text-slate-500">WIFI</span><span className="text-lg font-black text-green-600">{network.status === 'connected' ? 'ONLINE' : 'WAIT'}</span></div>
-                    <div className="border rounded bg-slate-50 flex items-center justify-between px-5"><span className="text-xs font-bold text-slate-500">NEXT</span><span className="text-xl font-mono font-black">{nextMeal ? `${String(nextMeal.h).padStart(2, '0')}:${String(nextMeal.m).padStart(2, '0')}` : '--:--'}</span></div>
+                    <div className="border rounded bg-slate-50 flex items-center justify-between px-5"><span className="text-xs font-bold text-slate-500">FOOD EST.</span><span className={`text-2xl font-bold ${foodLevel <= 20 ? 'text-red-600' : 'text-green-600'}`}>{foodLevel}%</span></div>
+                    <div className="border rounded bg-slate-50 flex items-center justify-between px-5"><span className="text-xs font-bold text-slate-500">DRAWER</span><span className="text-lg font-bold">{drawerState.toUpperCase()}</span></div>
+                    <div className="border rounded bg-slate-50 flex items-center justify-between px-5"><span className="text-xs font-bold text-slate-500">WIFI</span><span className="text-lg font-bold text-green-600">{network.status === 'connected' ? 'ONLINE' : 'WAIT'}</span></div>
+                    <div className="border rounded bg-slate-50 flex items-center justify-between px-5"><span className="text-xs font-bold text-slate-500">NEXT</span><span className="text-xl font-mono font-bold">{nextMeal ? `${String(nextMeal.h).padStart(2, '0')}:${String(nextMeal.m).padStart(2, '0')}` : '--:--'}</span></div>
                   </div>
                 </div>
               )}
@@ -996,25 +990,27 @@ const SmartPetFeederLandscape = () => {
                   <ScreenHeader title="CATS" leftGuide="" />
                   {selectedCat ? (
                     <div className="flex-1 flex p-2 gap-2">
-                      <div className="w-36 border-2 border-blue-500 rounded bg-blue-50 flex flex-col items-center justify-center"><CreditCard size={30} className="text-blue-600" /><span className="text-xl font-black">{selectedCat.name}</span><span className="text-[9px] font-mono font-bold">{selectedCat.id}</span></div>
+                      <div className="w-36 border-2 border-blue-500 rounded bg-blue-50 flex flex-col items-center justify-center"><CreditCard size={30} className="text-blue-600" /><span className="text-xl font-bold">{selectedCat.name}</span><span className="text-[9px] font-mono font-bold">{selectedCat.id}</span></div>
                       <div className="flex-1 grid grid-cols-2 gap-1">
-                        <div className="border rounded flex flex-col items-center justify-center"><span className="text-[9px] font-bold text-slate-500">TODAY</span><span className="text-xl font-black">{selectedCat.eatenToday}g</span></div>
-                        <div className="border rounded flex flex-col items-center justify-center"><span className="text-[9px] font-bold text-slate-500">LIMIT</span><span className="text-xl font-black">{selectedCat.dailyLimit}g</span></div>
-                        <div className="border rounded flex flex-col items-center justify-center"><span className="text-[9px] font-bold text-slate-500">LAST SEEN</span><span className="text-lg font-mono font-black">{selectedCat.lastSeen}</span></div>
-                        <div className="border rounded flex flex-col items-center justify-center"><span className="text-[9px] font-bold text-slate-500">CAT</span><span className="text-lg font-black">{infoCatIndex + 1}/{cats.length}</span></div>
+                        <div className="border rounded flex flex-col items-center justify-center"><span className="text-[9px] font-bold text-slate-500">ACCESS TODAY</span><span className="text-xl font-bold">{selectedCat.accessToday || 0}</span></div>
+                        <div className="border rounded flex flex-col items-center justify-center"><span className="text-[9px] font-bold text-slate-500">CARD</span><span className="text-lg font-bold text-green-600">ACTIVE</span></div>
+                        <div className="border rounded flex flex-col items-center justify-center"><span className="text-[9px] font-bold text-slate-500">LAST SEEN</span><span className="text-lg font-mono font-bold">{selectedCat.lastSeen}</span></div>
+                        <div className="border rounded flex flex-col items-center justify-center"><span className="text-[9px] font-bold text-slate-500">CAT</span><span className="text-lg font-bold">{infoCatIndex + 1}/{cats.length}</span></div>
                       </div>
                     </div>
                   ) : <div className="flex-1 flex items-center justify-center text-xl font-black text-slate-400">NO CAT CARDS</div>}
                 </div>
               )}
 
-              {screen === 'info_intake' && (
+              {screen === 'info_today' && (
                 <div className="flex-1 flex flex-col bg-white h-full">
-                  <ScreenHeader title="DAILY INTAKE" leftGuide="" />
-                  {selectedCat ? (() => {
-                    const percent = Math.min(100, Math.round((selectedCat.eatenToday / selectedCat.dailyLimit) * 100));
-                    return <div className="flex-1 flex flex-col items-center justify-center p-2"><div className="flex items-end justify-between w-48 mb-2"><span className="text-xl font-black">{selectedCat.name}</span><span className="text-3xl font-black text-blue-600">{percent}%</span></div><div className="w-48 h-5 bg-slate-200 rounded-full overflow-hidden border border-slate-300 relative"><div className="h-full bg-blue-600 transition-all duration-300" style={{ width: `${percent}%` }}></div></div><div className="text-xs font-bold text-slate-500 mt-2">{selectedCat.eatenToday}g OF {selectedCat.dailyLimit}g | UP/DOWN CAT</div></div>;
-                  })() : <div className="flex-1 flex items-center justify-center text-xl font-black text-slate-400">NO INTAKE DATA</div>}
+                  <ScreenHeader title="TODAY" leftGuide="" />
+                  <div className="flex-1 grid grid-cols-2 gap-1 p-1">
+                    <div className="border-2 border-blue-500 rounded bg-blue-50 flex flex-col items-center justify-center"><span className="text-[9px] font-bold text-slate-500">FEED COMMANDS</span><span className="text-2xl font-bold text-blue-700">{todayDispenses.length}</span></div>
+                    <div className="border rounded bg-slate-50 flex flex-col items-center justify-center"><span className="text-[9px] font-bold text-slate-500">RFID ACCESS</span><span className="text-2xl font-bold text-green-600">{todayAccesses.length}</span></div>
+                    <div className="border rounded bg-slate-50 flex flex-col items-center justify-center"><span className="text-[9px] font-bold text-slate-500">DENIED CARDS</span><span className={`text-xl font-bold ${todayDenied.length ? 'text-red-600' : 'text-slate-900'}`}>{todayDenied.length}</span></div>
+                    <div className="border rounded bg-slate-50 flex flex-col items-center justify-center"><span className="text-[9px] font-bold text-slate-500">LAST EVENT</span><span className="text-xl font-mono font-bold">{latestTodayEvent ? latestTodayEvent.time : '--:--'}</span></div>
+                  </div>
                 </div>
               )}
 
@@ -1027,8 +1023,8 @@ const SmartPetFeederLandscape = () => {
                       {feedHistory.length ? feedHistory.map((item, index) => (
                         <div key={item.id} className={`h-[31px] flex items-center px-2 border-b border-slate-200 ${cursor === index ? 'bg-blue-600 text-white' : 'bg-white text-slate-900'}`}>
                           <div className="font-mono text-[9px] font-bold" style={{ width: '94px' }}>{item.date.slice(5)} {item.time}</div>
-                          <div className="flex-1 truncate"><div className="text-[9px] font-black">{item.source}</div><div className="text-[8px] font-bold">{item.detail}</div></div>
-                          <div className="w-16 text-right text-sm font-black">{item.amount ? `${item.amount}g` : item.status}</div>
+                          <div className="flex-1 truncate"><div className="text-[9px] font-bold">{item.source}</div><div className="text-[8px] font-bold">{item.detail}</div></div>
+                          <div className="w-16 text-right text-sm font-bold">{item.amount || item.status}</div>
                         </div>
                       )) : <div className="flex-1 flex items-center justify-center text-xl font-black text-slate-400">NO EVENTS</div>}
                     </div>
