@@ -1,4 +1,5 @@
 .html-port/
 .vscode/
+node_modules/
 desktop.ini
 **/desktop.ini
