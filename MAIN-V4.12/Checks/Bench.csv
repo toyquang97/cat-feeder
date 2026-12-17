@@ -1,0 +1,11 @@
+﻿Bước,Điều kiện,Cần ghi nhận,Giá trị đo,Ngày,Kết quả
+1,Trước cấp nguồn,"Đúng cực J101, không chập nguồn. FB2 lắp, C9 trống. Kiểm tra FFC 4 → 4 và 4 không nối 21.",,,CHƯA ĐO
+2,"Không motor và không cuộn, nguồn giới hạn dòng","Đo TP1, MVDD tại C50, đường 5 V và 3,3 V. Quan sát xung khi bật, tắt và cắm USB.",,,CHƯA ĐO
+3,"CHECK khi bật, tắt và khởi động lại","KILL=1, READY=1 sau khởi động. Hai cầu H không chạy ngoài ý muốn.",,,CHƯA ĐO
+4,USB và nguồn nạp,"Đo GPIO6 với VBUS có và không, cả khi MAIN tắt. Xác nhận không cấp nguồn ngược. P1.6 là 5 V.",,,CHƯA ĐO
+5,"Kiểm tra panel, RTC","Ngắt GPIO9, U21.P3 ra P2.21. Reset LCD không gây ACK. Xác nhận màn hình, âm thanh, LED và touch trên panel thật.",,,CHƯA ĐO
+6,Tải thử riêng M1 rồi M2,"Đo ngưỡng thực từng kênh quanh 80 mA và độ trễ 20 → 100 mA. Cả hai phải khóa, không tự chạy lại.",,,CHƯA ĐO
+7,Đồ gá thử lỗi lệnh giữ nguyên ở dòng dưới ngưỡng,Đo U18.Q đến HW_KILL khi C96 đã xả và sau khoảng nghỉ 250 ms. Đo ở nhiều nhiệt độ. Kiểm tra khóa khi ESP không cập nhật.,,,CHƯA ĐO
+8,Trên cơ cấu đã cách ly,"Thử CN9 khi ngăn có hạt và trống, CN10 khi hộp có hạt và trống, CN12 khi che và bỏ vật. Xác minh chiều motor, LS1–3, lượng cấp thức ăn, hành trình và dừng. Không thử bằng tay hoặc vật nuôi.",,,CHƯA ĐO
+9,"Đo cộng hưởng mức nhỏ, tách khỏi tầng phát","Ghi L với dây và vỏ, đỉnh f0, Q. Kiểm tra nhiệt độ và điện áp RF bằng dụng cụ phù hợp.",,,CHƯA ĐO
+10,"Thẻ rời, CAL và SCAN khi motor đã khóa","Đếm số lần đọc đúng trên 20 lần ở 10, 20, 30, 40 cm, nhiều hướng và sau khi motor dừng. Ghi nhiễu, dòng, nhiệt độ.",,,CHƯA ĐO

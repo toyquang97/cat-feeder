@@ -1,0 +1,6 @@
+﻿Ref,Qty per MAIN,Action,Manufacturer,MPN,LCSC,Package,Specification,Source,Assembly note
+"C140, C141",2,FIT TOP - manual sourcing,Holy Stone,C1808N471J302T,,1808,470 pF ±5% 3 kV NP0,https://www.holystone.com.tw/downloads/files/data_sheet/HVC_data_sheet.pdf#page=15,"Verify RF current, temperature and sourcing by MPN. Consign both if needed. Do not leave empty or fit X7R."
+C105,1,FIT TOP,Holy Stone,C1808N102J302T,C2998538,1808,1 nF 3 kV NP0,https://www.lcsc.com/product-detail/C2998538.html,"Keep 1 nF, distinct from C140 and C141."
+FB2,1,FIT TOP,TAI-TECH,HCB2012KF-800T40,C2880069,0805,80 ohm at 100 MHz / 4 A,https://www.lcsc.com/product-detail/C2880069.html,Populate for PVDD to MVDD. No jumper.
+U22,1,FIT TOP,Texas Instruments,TLV9021DBVR,C32712901,SOT-23-5,Open-drain output,https://www.ti.com/lit/ds/symlink/tlv9021.pdf,Confirm supply before order. Do not fit push-pull TLV9031 here.
+C9,0,DNP,,,,0805,Optional 22 uF,,Omit from assembly and stencil.

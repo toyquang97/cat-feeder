@@ -1,4 +1,30 @@
-.html-port/
+# Local KiCad state and automatic backups
+*.kicad_prl
+*.lck
+*.bak
+*~
+*-backups/
+_autosave-*
+fp-info-cache
+*.kicad_pcb-bak
+*.kicad_sch-bak
+
+# Firmware and builds stay local
+[Ff]irmware/
+.pio/
+*.elf
+*.bin
+*.hex
+*.uf2
+*.map
+*.o
+node_modules/
+__pycache__/
+.env
+.env.*
 .vscode/
+.DS_Store
 desktop.ini
-**/desktop.ini
+Thumbs.db
+RFID12V-DESIGN.zip
+CatFeeder_MAIN_*_KiCad10.zip

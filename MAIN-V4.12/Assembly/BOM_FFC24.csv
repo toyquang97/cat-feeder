@@ -1,0 +1,4 @@
+﻿Assembly,Ref,Qty per pair,Manufacturer,MPN,LCSC,Note,Datasheet
+Main,P2,1,Hirose,FH12-24S-0.5SVA(54),C3169218,24P 0.50 mm vertical. TOP SMT. Exposed contacts away from actuator.,https://www.hirose.com/en/product/p/CL0586-0814-9-54
+Interface,P1,1,Hirose,FH12-24S-0.5SH(55),C202112,24P 0.50 mm horizontal. Bottom contact. TOP SMT.,https://www.hirose.com/en/product/p/CL0586-0521-0-55
+Pair,W1,1,Molex,15266-0258,,"FFC 24P 0.50 mm Type D opposite contacts. 127 mm sample, verify length in enclosure.",https://www.molex.com/en-us/products/part-detail/152660258

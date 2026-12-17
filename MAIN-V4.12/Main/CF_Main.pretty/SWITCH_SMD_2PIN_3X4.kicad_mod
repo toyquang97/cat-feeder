@@ -1,0 +1,182 @@
+(footprint "SWITCH_SMD_2PIN_3X4"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "CatFeeder V3 | main | SWITCH_SMD_2PIN_3X4")
+	(property "Reference" "REF**"
+		(at 0 -2.8254 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "f54215cd-a4d6-489e-8689-91644f12c7bb")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.13)
+			)
+		)
+	)
+	(property "Value" "SWITCH_SMD_2PIN_3X4"
+		(at 0 2.8254 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "daa5c314-bd74-4292-ba2f-4efb2212f746")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.13)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5980349c-224c-4ee4-ace8-1bcaa78c507b")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a11fe76e-4d1a-4f1d-993f-fd767ba8e555")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -2.9 1.6)
+		(end -2.9 -1.6)
+		(stroke
+			(width 0.127)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "849c85a7-71a3-4d2a-a60c-c863b8b8a9ab")
+	)
+	(fp_line
+		(start 2.9 -1.6)
+		(end -2.9 -1.6)
+		(stroke
+			(width 0.127)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "0bde5be7-3d9d-4497-a228-96f15d1183ae")
+	)
+	(fp_line
+		(start 2.9 1.6)
+		(end -2.9 1.6)
+		(stroke
+			(width 0.127)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "0f43bf25-5449-4fe1-8256-ed101a5d8fe1")
+	)
+	(fp_line
+		(start 2.9 1.6)
+		(end 2.9 -1.6)
+		(stroke
+			(width 0.127)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "726b6510-50dd-4a29-878a-30af73fe985a")
+	)
+	(fp_line
+		(start -3 1.7)
+		(end -3 -1.7)
+		(stroke
+			(width 0.0508)
+			(type solid)
+		)
+		(layer "User.15")
+		(uuid "1e51c028-e311-42b1-b232-9b90490894a7")
+	)
+	(fp_line
+		(start 0 0.3)
+		(end 0 -0.3)
+		(stroke
+			(width 0.127)
+			(type solid)
+		)
+		(layer "User.15")
+		(uuid "abf20fa4-1115-4280-bdf5-53090b50ca27")
+	)
+	(fp_line
+		(start 0.3 0)
+		(end -0.3 0)
+		(stroke
+			(width 0.127)
+			(type solid)
+		)
+		(layer "User.15")
+		(uuid "fadbc4ee-d8a7-4841-a5c3-a7cd292ceeea")
+	)
+	(fp_line
+		(start 3 -1.7)
+		(end -3 -1.7)
+		(stroke
+			(width 0.0508)
+			(type solid)
+		)
+		(layer "User.15")
+		(uuid "be37fc6f-8b7a-4f53-8094-bbcd56b1f691")
+	)
+	(fp_line
+		(start 3 1.7)
+		(end -3 1.7)
+		(stroke
+			(width 0.0508)
+			(type solid)
+		)
+		(layer "User.15")
+		(uuid "6dcf0b77-d472-4062-a27e-f2aec59733d6")
+	)
+	(fp_line
+		(start 3 1.7)
+		(end 3 -1.7)
+		(stroke
+			(width 0.0508)
+			(type solid)
+		)
+		(layer "User.15")
+		(uuid "2d097a00-9a1e-4d87-81e6-4c853c7f8ed1")
+	)
+	(pad "1" smd rect
+		(at -2.1 0 180)
+		(size 1.2 1.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.02)
+		(uuid "0bab6183-7bb1-4f1c-825a-30de8549fe82")
+	)
+	(pad "2" smd rect
+		(at 2.1 0 180)
+		(size 1.2 1.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.02)
+		(uuid "3f86de20-ff9f-4d72-94a2-5e8606cf933d")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/3D/Library/Button_Switch_SMD.3dshapes/SW_SPST_TS-1088-xR020.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

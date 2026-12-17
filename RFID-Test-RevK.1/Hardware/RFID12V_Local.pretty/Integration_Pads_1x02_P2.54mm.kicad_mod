@@ -1,0 +1,9 @@
+(footprint "Integration_Pads_1x02_P2.54mm"
+      (version 20260206) (generator pcbnew) (layer "F.Cu")
+      (attr through_hole exclude_from_pos_files)
+      (property "Reference" "REF**" (at 0 -2) (layer "F.SilkS") (effects (font (size .85 .85) (thickness .13))))
+      (property "Value" "Integration_Pads_1x02_P2.54mm" (at 0 2) (layer "F.Fab") (effects (font (size 1 1) (thickness .15))))
+      (fp_rect (start -0.9450 -0.9450) (end 3.4850 0.9450)
+        (stroke (width .05) (type default)) (fill none) (layer "F.CrtYd"))
+      (pad "1" thru_hole roundrect (at 0.0000 0) (size 1.45 1.45) (drill 0.8) (layers "*.Cu" "*.Mask") (roundrect_rratio .18)) (pad "2" thru_hole circle (at 2.5400 0) (size 1.45 1.45) (drill 0.8) (layers "*.Cu" "*.Mask") )
+      (embedded_fonts no))

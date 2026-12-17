@@ -1,0 +1,25 @@
+MAIN V4.12   /   Mechanical check   /   KiCad 10
+Board   Main/CatFeeder_V4.kicad_pcb
+SHA-256   a12951cee66cb0d063fc7c48cc8a795c03142df4cfc1d5c5061d39e2d7badbbf
+
+All 273 footprints are on TOP. All 252 fitted parts, including FB2 and C141, have 3D models.
+The GLB export includes C9 (DNP) for a conservative clearance check, giving 253 bodies.
+The other 20 footprints are 14 test points, four mounting holes and two wire or header pad arrays.
+All 31,878 model pairs were checked using transformed axis-aligned bounds.
+Two bounding boxes overlapped BAT1. Triangle-level checks found no surface intersections.
+Model gaps are 1.398 mm to C20 and 1.482 mm to J101.
+
+The smallest nominal model gap is 0.231 mm between BAT1 and R66. Verify assembly tolerances here.
+C1 clears Q103 by 0.446 mm, R83 by 0.496 mm and R102 by 1.526 mm.
+R91 clears R92 by 0.510 mm and R94 by 0.520 mm.
+
+All 25 pads on U22, C96, C97, D12, R150 through R154, FB2 and C141 overlap the model contacts in plan view.
+The U22 model clears C97 by 0.610 mm and R153 by 0.939 mm. C96 clears R153 by 0.810 mm.
+D12 clears R154 by 0.446 mm and C93 by 0.480 mm.
+R150 clears R151 by 1.470 mm. R151 clears C21 by 0.909 mm. R152 clears R81 by 1.261 mm.
+FB2 clears R93 by 0.773 mm. C141 clears C140 by 1.550 mm.
+Vertical probe access has at least 1.234 mm lateral clearance around TP16 and TP17 pad bounds.
+
+No component obstructs the model-width entry paths above P1, P2 and the vertical connectors
+or outwards from USB-C and the DC jack. Check actual plugs, cable bends, latch travel, screws
+and enclosure fit on a sample. These model checks exclude tolerance stack-up and solder fillets.

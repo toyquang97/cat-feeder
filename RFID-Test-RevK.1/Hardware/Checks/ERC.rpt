@@ -1,0 +1,20 @@
+ERC report (2026-12-08T21:41:34, Encoding UTF8)
+Report includes: Errors, Warnings
+
+***** Sheet /
+
+***** Sheet /Power entry and regulation/
+
+***** Sheet /RF drive and current sense/
+
+***** Sheet /Envelope detector and FDX-B slicer/
+
+***** Sheet /Controller and interfaces/
+
+ ** ERC messages: 0  Errors 0  Warnings 0
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters

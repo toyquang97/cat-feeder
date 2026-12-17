@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "CF_Main")(type "KiCad")(uri "${KIPRJMOD}/CF_Main.kicad_sym")(options "")(descr "Cat Feeder / main"))
+)

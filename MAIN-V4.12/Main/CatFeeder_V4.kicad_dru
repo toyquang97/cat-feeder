@@ -1,0 +1,10 @@
+(version 1)
+(rule "Resonant node to copper"
+  (condition "A.NetName == '/RF drive and current sense/TANK' || B.NetName == '/RF drive and current sense/TANK'")
+  (constraint clearance (min 3mm)))
+(rule "Resonant node to outline"
+  (condition "A.NetName == '/RF drive and current sense/TANK' || B.NetName == '/RF drive and current sense/TANK'")
+  (constraint edge_clearance (min 3mm)))
+(rule "TPS2595 pad pitch"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Reference == 'U107' && B.Reference == 'U107'")
+  (constraint clearance (min 0.12mm)))

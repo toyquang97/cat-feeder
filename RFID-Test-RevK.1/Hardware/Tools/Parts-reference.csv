@@ -1,0 +1,94 @@
+﻿Reference,Fit quantity,Value,KiCad footprint,Assembly note
+J1,1,DC 5521 / 12 V,Connector_BarrelJack:BarrelJack_Wuerth_6941xx301002,"Wuerth 694106301002. 5.5 x 2.1 mm center-positive jack. JLCPCB C5441017. Regulated isolated 12 V +/-5%, >=1 A for RFID."
+D1,1,SS34,Diode_SMD:D_SMA,Cathode pad 1
+C1,1,470u / 35V,Capacitor_SMD:CP_Elec_8x10.5,"Jieerrui JVB35V470M8X10, 470 uF, 35 V, ESR 80 mOhm at 100 kHz. JLCPCB C51018393."
+C2,1,2.2u / 50V X7R,Capacitor_SMD:C_1206_3216Metric," JLCPCB Basic C50254, CL31B225KBHNNNE."
+U1,1,TPS7A4901DGNR,RFID12V_Local:VSSOP-8_TPS7A49_Thermal_0.30mm,TI low-noise 150 mA LDO set to 4.97 V. EN tied to IN. Solder exposed pad and connect it to ground.
+C3,1,100n,Capacitor_SMD:C_1206_3216Metric," JLCPCB Basic C24497, CL31B104KBCNNNC."
+C4,1,10u / 25V X7R,Capacitor_SMD:C_1206_3216Metric,Use a vendor part with >2.2 uF effective at 5 V.
+R24,1,31.6k / 0.1%,Resistor_SMD:R_1206_3216Metric,"With R25, sets nominal 4.967 V."
+R25,1,10.0k / 0.1%,Resistor_SMD:R_1206_3216Metric,
+C31,1,10n C0G,Capacitor_SMD:C_1206_3216Metric,"Feedforward capacitor, connect across R24."
+C32,1,10n C0G,Capacitor_SMD:C_1206_3216Metric,Noise reduction and soft start.
+R1,1,20R / 2W,Resistor_SMD:R_2512_6332Metric,Royalohm PS122WF200JT4E. JLCPCB C2793870. Fit with R46 in parallel for 10 ohms. Verify PCB temperature in enclosure.
+R2,1,100k,Resistor_SMD:R_1206_3216Metric," JLCPCB Basic C17900, 1206W4F1003T5E."
+C5,1,1nF / 3kV NP0,RFID12V_Local:C_1808_RF_HV,"Holy Stone C1808N102J302T, JLCPCB C2998538. Check RF temperature rise on the prototype."
+C40,1,1nF / 3kV NP0,RFID12V_Local:C_1808_RF_HV,"Holy Stone C1808N102J302T, JLCPCB C2998538. Check RF temperature rise on the prototype."
+C41,0,TRIM / DNP,RFID12V_Local:C_1808_RF_HV_Trim,"Optional 1808 NP0 trim capacitor, >= 2 kV DC with adequate RF rating. Leave unpopulated."
+C8,1,10p / 3kV NP0,RFID12V_Local:C_1808_RF_HV,"Holy Stone C1808N100J302T, JLCPCB C915821."
+C9,1,2.2n C0G,Capacitor_SMD:C_0805_2012Metric,"50 V C0G, 0603 JLCPCB Basic C28260, CL21C222JBFNNNE."
+R4,1,22k,Resistor_SMD:R_0603_1608Metric,Keeps the RF tap centered while supplying detector diode current.
+D2,1,BAT46W,Diode_SMD:D_SOD-123,Schottky envelope detector
+R5,1,100k,Resistor_SMD:R_0603_1608Metric,
+C10,1,2.2n C0G,Capacitor_SMD:C_0805_2012Metric,"50 V C0G, +/-5%. Suppresses carrier ripple at the envelope detector. JLCPCB Basic C28260, CL21C222JBFNNNE."
+R6,1,3.3k,Resistor_SMD:R_0603_1608Metric,
+C11,1,4.7n C0G,Capacitor_SMD:C_0603_1608Metric,"Envelope low-pass capacitor, 50 V C0G."
+C12,1,47n X7R,Capacitor_SMD:C_0603_1608Metric,"TDK C1608X7R1H473K080AA or equivalent 50 V X7R, +/-10%. AC coupling into the baseband amplifier. JLCPCB Basic C1622, CL10B473KB8NNNC."
+R7,1,10k,Resistor_SMD:R_0603_1608Metric,
+R8,1,680R,Resistor_SMD:R_0402_1005Metric,
+C33,1,220n / 16V X7R,Capacitor_SMD:C_0402_1005Metric,"AC feedback return. The amplifier has unity gain at DC. JLCPCB Basic C16772, CL05B224KO5NNNC."
+R9,1,820k,Resistor_SMD:R_0603_1608Metric,Sets AC gain with R8 and C33.
+C13,1,39p C0G,Capacitor_SMD:C_0603_1608Metric,"50 V C0G, +/-5%. Feedback pole near 5.0 kHz with R9."
+R10,1,3.3k,Resistor_SMD:R_0603_1608Metric,
+C14,1,5.6n C0G,Capacitor_SMD:C_0603_1608Metric,"Output low-pass with R10, nominal pole 8.6 kHz."
+R11,1,1k,Resistor_SMD:R_0603_1608Metric,
+R12,1,2.2M,Resistor_SMD:R_0603_1608Metric,External hysteresis for TLV9031.
+R13,1,4.7k,Resistor_SMD:R_0603_1608Metric,
+R14,1,4.7k,Resistor_SMD:R_0603_1608Metric,
+C15,1,10u X7R,Capacitor_SMD:C_0603_1608Metric,
+C16,1,100n,Capacitor_SMD:C_0603_1608Metric,
+C17,1,100n,Capacitor_SMD:C_0603_1608Metric,
+C18,1,100n,Capacitor_SMD:C_0603_1608Metric,
+C19,1,100n,Capacitor_SMD:C_1206_3216Metric," JLCPCB Basic C24497, CL31B104KBCNNNC."
+C20,1,4.7u / 50V X7R,Capacitor_SMD:C_1206_3216Metric," JLCPCB Basic C29823, 1206B475K500NT."
+C21,1,100n,Capacitor_SMD:C_1206_3216Metric," JLCPCB Basic C24497, CL31B104KBCNNNC."
+C22,1,4.7u / 50V X7R,Capacitor_SMD:C_1206_3216Metric," JLCPCB Basic C29823, 1206B475K500NT."
+C23,1,100n,Capacitor_SMD:C_1206_3216Metric," JLCPCB Basic C24497, CL31B104KBCNNNC."
+R15,1,100R,Resistor_SMD:R_0603_1608Metric,
+R16,1,100k,Resistor_SMD:R_1206_3216Metric," JLCPCB Basic C17900, 1206W4F1003T5E."
+Q1,1,2N7002,Package_TO_SOT_SMD:SOT-23,
+U2,1,IXDN609SIATR,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,"Littelfuse / IXYS noninverting SOIC-8. JLCPCB C5242049. Connect both VCC, OUT and GND pins."
+U3,1,IXDN609SIATR,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,"Littelfuse / IXYS noninverting SOIC-8. JLCPCB C5242049. Connect both VCC, OUT and GND pins."
+U4,1,TLV9062IDGKR,Package_SO:VSSOP-8_3x3mm_P0.65mm,"A: AC gain. B: buffered 2.5 V reference. RRIO, 10 MHz GBW. JLCPCB C398356."
+U5,1,TLV9031DBVR,Package_TO_SOT_SMD:SOT-23-5,"Precision push-pull comparator. External hysteresis is set by R10, R11 and R12."
+U6,1,ATtiny1616-MNR,RFID12V_Local:VQFN-20-1EP_3x3mm_P0.4mm_EP1.7x1.7mm_PasteRelief,"Microchip VQFN-20, 3 x 3 mm. Exposed pad to GND. JLCPCB C507118."
+X1,1,SG-8002CA 20.000000MHz SHB,Oscillator:Oscillator_SMD_SeikoEpson_SG8002CA-4Pin_7.0x5.0mm,"20 MHz, 5 V, 7 x 5 mm, -20 to +70 C. Active when ST is high. JLCPCB C390263."
+J2,0,ANT 220 mm / 26T,RFID12V_Local:Antenna_Wire_Pads_7.62mm,"Solder insulated antenna pigtails. Pin 1 COIL_A, pin 2 TANK. Enclose both and restrain the cable off-board."
+J3,0,UPDI,RFID12V_Local:Integration_Pads_1x03_P2.54mm,"Bare integration pads, no header fitted. 1 UPDI, 2 Vref, 3 GND"
+J4,0,OUT LOW,RFID12V_Local:Integration_Pads_1x02_P2.54mm,"Bare integration pads, no header fitted. Add 4.7k-10k pull-up to receiving logic supply"
+J5,0,RX DEBUG,RFID12V_Local:Integration_Pads_1x04_P2.54mm,"Bare integration pads, no header fitted. "
+J6,0,RF DEBUG,RFID12V_Local:Integration_Pads_1x02_P2.54mm,"Bare integration pads, no header fitted. "
+R17,1,100R,Resistor_SMD:R_0603_1608Metric,
+D3,1,BAT46W,Diode_SMD:D_SOD-123,RF tap negative clamp
+D4,1,BAT46W,Diode_SMD:D_SOD-123,RF tap positive clamp
+L2,1,220uH,Inductor_SMD:L_APV_ANR8040,"APV ANR8040T221M, 220 uH +/-20%, DCR 771 mOhm max, Irms 0.81 A min, Isat 0.86 A min. JLCPCB C54620268."
+L3,1,22uH,Inductor_SMD:L_APV_ANR5040,"APV ANR5040T220M. 22 uH +/-20%, shielded 5 x 5 mm. DCR 168 mOhm. JLCPCB C7427126."
+C24,1,820u / 25V,Capacitor_SMD:CP_Elec_10x10.5,"Panasonic EEEFT1E821AP, 820 uF / 25 V, 10 x 10.2 mm, 60 mOhm max ESR at 100 kHz. JLCPCB C178593. Check VTX ripple on the prototype."
+C25,1,470u / 35V,Capacitor_SMD:CP_Elec_8x10.5,Same 470 uF / 35 V part as C1; ESR 80 mOhm at 100 kHz. Damping branch with R18. JLCPCB C51018393.
+R18,1,0.47R / 0.5W,Resistor_SMD:R_1206_3216Metric,1206 pulse-tolerant; check startup surge
+C26,1,1u / 25V X7R,Capacitor_SMD:C_1206_3216Metric,"HF bypass; effective capacitance depends on DC bias JLCPCB Basic C1848, CL31B105KBHNNNE."
+U7,1,TPS259540DSGR,RFID12V_Local:WSON-8_TPS2595_Thermal_0.30mm,"13.7 V typical output clamp, latch-off on thermal shutdown; exposed pad soldered to GND"
+C27,1,470n / 50V X7R,Capacitor_SMD:C_0805_2012Metric,"Effective 470 nF nominal. TI Eq. 3 gives about 0.089 V/ms to charge VTX. JLCPCB Basic C13967, CL21B474KBFNNNE."
+C28,1,100n / 25V,Capacitor_SMD:C_1206_3216Metric," JLCPCB Basic C24497, CL31B104KBCNNNC."
+R19,1,47k,Resistor_SMD:R_0603_1608Metric,
+R20,1,10k,Resistor_SMD:R_0603_1608Metric,
+R21,1,2.74k / 1%,Resistor_SMD:R_0603_1608Metric,Nominal current limit ~0.77 A
+D5,1,PMEG4010CEH,Diode_SMD:D_SOD-123F,"Nexperia 40 V / 1 A Schottky. Cathode to VSOFT, anode to GND near U7."
+Q2,1,2N7002,Package_TO_SOT_SMD:SOT-23,Open drain clock translation. Driver-side clock is pulled up only by its own VTX rail.
+R22,1,1k / 0.5W,Resistor_SMD:R_1206_3216Metric,"Pull-up to driver rail, nominal dissipation about 70 mW at 12 V with PWM"
+U8,1,TXU0202DCUR,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,Dual-rail UART translator. Outputs high impedance if either supply is missing.
+C29,1,100n,Capacitor_SMD:C_1206_3216Metric," JLCPCB Basic C24497, CL31B104KBCNNNC."
+C30,1,100n,Capacitor_SMD:C_1206_3216Metric," JLCPCB Basic C24497, CL31B104KBCNNNC."
+R23,1,47k,Resistor_SMD:R_0603_1608Metric,"UART idle pull-up supports receive-only connection JLCPCB Basic C25819, 0603WAF4702T5E."
+J7,0,UART 3.3 V,RFID12V_Local:Integration_Pads_1x04_P2.54mm,"Bare integration pads, no header fitted. Board perspective: 1 GND, 2 TX, 3 RX, 4 host +3.3 V input. 115200 8N1."
+Q3,1,2N7002,Package_TO_SOT_SMD:SOT-23,Second independent VTX-referenced clock.
+R26,1,100k,Resistor_SMD:R_0603_1608Metric,
+R27,1,1k / 0.5W,Resistor_SMD:R_1206_3216Metric,
+R28,1,0.15R / 1%,Resistor_SMD:R_2010_5025Metric,"0.15-ohm sense resistor, >=0.5 W. Route INA inputs to inner pad edges."
+U9,1,INA241A1IDDFR,Package_TO_SOT_SMD:TSOT-23-8,"10 V/V, midpoint reference. 1.5 V/A nominal with R28."
+R29,1,100R,Resistor_SMD:R_0603_1608Metric,
+C34,1,1n C0G,Capacitor_SMD:C_0603_1608Metric,
+C35,1,100n,Capacitor_SMD:C_0603_1608Metric,
+SW1,1,CAL,Button_Switch_SMD:SW_SPST_PTS810,Momentary button. MCU pull-up. Press after replacing the antenna.
+R46,1,20R / 2W,Resistor_SMD:R_2512_6332Metric,Royalohm PS122WF200JT4E. JLCPCB C2793870. Fit with R1 in parallel for 10 ohms.
+L1,1,220 mm / 26 turns external antenna,J2,Air core. Tune at 134.228 kHz. Measure RF loss and select R1. J2 connects to enclosed rated leads.

@@ -1,0 +1,12 @@
+# Keep CAD, CAM, drawings and assembly data byte-for-byte on every OS.
+* -text
+*.md text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+*.zip binary
+*.png binary
+*.pdf binary
+*.step binary
+*.kicad_mod linguist-vendored
+*.kicad_sym linguist-vendored
+*.step linguist-vendored

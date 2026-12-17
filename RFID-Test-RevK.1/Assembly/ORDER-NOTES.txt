@@ -1,0 +1,30 @@
+RFID12V — JLCPCB manufacturing and assembly order
+
+Upload RFID12V-55x50-2L-LC-Gerbers.zip as the PCB fabrication file.
+Upload JLCPCB-BOM.csv as the assembly BOM.
+Upload JLCPCB-CPL.csv as the component placement / pick-and-place file.
+
+Required order settings
+- PCB quantity 5.
+- Assembly quantity 5. All five boards must be assembled.
+- Board dimensions 55 x 50 mm.
+- Copper layers 2.
+- Board thickness 1.6 mm.
+- PCB assembly service Economic.
+- Assembly side Top.
+
+Assembly requirements
+- Populate J1, the through-hole DC barrel jack. Manufacturer part number
+  Wurth 694106301002, JLCPCB part number C5441017, plug size 5.5 x 2.1 mm.
+  The jack opening faces the left board edge when viewed from the Top.
+  Include the through-hole assembly service required to mount J1.
+- C41 is DNP and must remain unpopulated.
+- J2 to J7 are connection pads. The assembly BOM specifies the fitted parts.
+- The BOM contains 56 part numbers for 85 fitted positions.
+- Use the supplied CPL. Its positions and rotations include the corrections
+  for the selected JLCPCB components.
+- L2, L3, C8 and R24 are fitted parts even if their bodies are absent
+  from the JLCPCB 3D preview. Check that they appear in Selected Parts.
+
+Final check before payment
+PCB quantity 5, assembled quantity 5, Economic Top-side assembly, J1 included.

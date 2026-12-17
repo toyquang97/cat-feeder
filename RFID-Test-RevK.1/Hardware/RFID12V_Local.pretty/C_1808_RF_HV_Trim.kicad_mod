@@ -1,0 +1,100 @@
+(footprint "C_1808_RF_HV_Trim"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "1808 RF trim, no stencil apertures; 3.16 mm minimum pad gap")
+	(property "Reference" "REF**"
+		(at 0 -4 0)
+		(layer "F.SilkS")
+		(uuid "edcafad1-b054-4387-8f15-75678e50d086")
+		(effects
+			(font
+				(size 0.85 0.85)
+				(thickness 0.13)
+			)
+		)
+	)
+	(property "Value" "C_1808_RF_HV_Trim"
+		(at 0 4 0)
+		(layer "F.Fab")
+		(uuid "fc4463ef-edf8-4139-b077-ec46e8e5b7ea")
+		(effects
+			(font
+				(size 0.9 0.9)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9a69d8f5-625a-486f-ba9d-a0d8d50eaca1")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "da8327b7-d8c2-43b7-ad7d-e801c88e1b4a")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -3 -1.45)
+		(end 3 1.45)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "f2f3cfe6-8b1a-42b7-874e-b8d1536547c9")
+	)
+	(fp_rect
+		(start -2.29 -1)
+		(end 2.29 1)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "39610e20-eac7-486e-ab47-1b8f05680843")
+	)
+	(pad "1" smd roundrect
+		(at -2.13 0)
+		(size 1.1 2.1)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.1)
+		(uuid "aa70e5f7-bb3e-485e-ac93-6e2968b7d71c")
+	)
+	(pad "2" smd roundrect
+		(at 2.13 0)
+		(size 1.1 2.1)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.1)
+		(uuid "c643db27-09b2-44cc-bdb6-cfee8512e188")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/3D/C_1808_HV_H2mm.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
