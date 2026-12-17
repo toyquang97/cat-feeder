@@ -1,25 +1,28 @@
-# cat-feeder-ui
+# Cat Feeder · UI
 
-Smart Feeder Pro interface simulator.
+Mô phỏng giao diện máy cho mèo ăn trên trình duyệt. Bạn có thể thử các nút bấm, tạo lịch cho ăn và chuyển giữa các màn hình mà không cần kết nối bo mạch.
 
-## Run
+**[Tải bản mô phỏng](https://github.com/toyquang97/cat-feeder/archive/refs/heads/UI.zip)** · [Sơ đồ màn hình](SCREEN_FLOW_REPORT.md) · [Thiết kế phần cứng](https://github.com/toyquang97/cat-feeder/tree/HW)
 
-Open `cat feeder.html` directly in a browser. It is a self-contained build and does not require installation or a local server.
+## Chạy thử
 
-The simulator stores schedules, cat profiles, device activity, history, care status, audio, network, calibration, and drawer speed in browser `localStorage`.
+Giải nén và mở **cat feeder.html** bằng trình duyệt. File này chạy trực tiếp, không cần cài Node.js. Dùng các nút **UP**, **DOWN**, **OPEN** và **SETUP** trên mô hình để thử điều hướng.
 
-## Build
+Lịch, hồ sơ mèo, lịch sử, trạng thái chăm sóc và cài đặt được lưu trong `localStorage` của trình duyệt. Thay đổi trong mô phỏng không tác động tới máy thật.
 
-```powershell
-npm install
+## Sửa và kiểm thử
+
+Bản này đã được kiểm tra với Node.js 24. Chạy các lệnh sau từ thư mục gốc của nhánh `UI`.
+
+```sh
+npm ci
 npm run build
+npm run test:smoke
 ```
 
-The build bundles the React source into the existing standalone HTML while preserving the physical 64.14 x 21.28 mm screen shell.
+- [cat feeder.js](cat%20feeder.js) chứa các màn hình và logic React.
+- [cat feeder.entry.jsx](cat%20feeder.entry.jsx) khởi động ứng dụng.
+- [build-standalone.mjs](build-standalone.mjs) đóng gói mã vào [cat feeder.html](cat%20feeder.html), giữ nguyên khung màn hình 64,14 × 21,28 mm.
+- [smoke-test.mjs](smoke-test.mjs) kiểm tra hiển thị và điều hướng bằng các nút.
 
-## Source
-
-- `cat feeder.js`: React interface source.
-- `cat feeder.entry.jsx`: standalone browser entry point.
-- `build-standalone.mjs`: rebuilds the inline JavaScript bundle.
-- `cat feeder.html`: standalone browser build.
+Sau khi sửa mã nguồn, chạy lại build và kiểm thử, rồi commit cả file HTML để bản mở trực tiếp theo kịp mã nguồn.
