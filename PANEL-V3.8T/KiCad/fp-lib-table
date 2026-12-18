@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "CF_Interface")(type "KiCad")(uri "${KIPRJMOD}/CF_Interface.pretty")(options "")(descr "Cat Feeder / interface"))
+)

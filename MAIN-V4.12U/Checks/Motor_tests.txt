@@ -1,0 +1,48 @@
+testguard MAIN_RFID=1 BENCH_MOTION_CONFIRMED=0
+Monitor-mode test passed
+testport MAIN_RFID=1 BENCH_MOTION_CONFIRMED=0
+U21 interlock tests passed
+testguard MAIN_RFID=1 BENCH_MOTION_CONFIRMED=1
+Jog-mode tests passed
+testport MAIN_RFID=1 BENCH_MOTION_CONFIRMED=1
+U21 interlock tests passed
+PASS IR: CN9 drawer food, CN10 dispenser food, CN12 cat presence. All 8 patterns x 2 polarities. Motors off.
+PASS integration: RTC, alarm, auto opt-in, tag, no duplicate, IR, re-lock, direction, STOP, aborted ACK
+PASS: calibration decreases phase only, min/max span, stale/missing TX and timing
+PASS: 128 acquisition offsets, skewed pairs, pulse qualification, timer wrap, CRC, control bits and animal flag
+PASS: burst durations, ADC gates, timestamp wrap, glitches, idle gap, repeat and conflict
+n=9 shift=36 ticks, A/B high=298, low=298, 600 and 20000 cycles OK
+n=10 shift=40 ticks, A/B high=298, low=298, 600 and 20000 cycles OK
+n=11 shift=44 ticks, A/B high=298, low=298, 600 and 20000 cycles OK
+n=12 shift=48 ticks, A/B high=298, low=298, 600 and 20000 cycles OK
+PASS: exact phase, idle, loop seams, finite counts, differential DC=0, fundamental unchanged
+Reproducible seed 0x49534f42. Correct IDs per 1024 reads. Old -> new
+              jitter  1024 -> 1024
+             2-12 us  1024 -> 1024
+            16-23 us     0 -> 1024
+      2 short pulses     0 -> 1024
+   24-40 us, p=0.005   296 ->  296
+        miss, p=0.01    55 ->   55
+Noise only, 10000 x 900 timestamps: 0 verified IDs
+ADC windows accepted per 10000: old 550 / new 440 / new delay with 550 gate
+ADC 0.0 mVpp: 0 / 0 / 0
+ADC 129.3 mVpp: 10000 / 10000 / 10000
+ADC 259.7 mVpp: 10000 / 10000 / 10000
+ADC 357.0 mVpp: 10000 / 10000 / 10000
+ADC 560.0 mVpp: 432 / 0 / 331
+ADC 600.0 mVpp: 39 / 0 / 0
+ADC 800.0 mVpp: 0 / 0 / 0
+ADC 440.0 mVpp: 10000 / 3318 / 10000
+ADC 460.0 mVpp: 10000 / 18 / 10000
+ADC 500.0 mVpp: 10000 / 0 / 10000
+ADC cumulative 3 x 48 samples at 357 mVpp: 10000/10000 passed
+ADC cumulative 3 x 48 samples at 460 mVpp: 0/10000 passed
+ADC cumulative 3 x 48 samples at 500 mVpp: 0/10000 passed
+ADC cumulative 3 x 48 samples at 560 mVpp: 0/10000 passed
+PASS: IDs, overflow cutoffs, ADC gates and timing
+PASS: boot, CAL, probe, motor refusal, no tag, verified ID, STOP
+PASS: clip -> RF_ADC_PEAK; locked
+PASS: skew -> RF_TX_TIMING; locked
+PASS: gap -> RF_ADC_GAP; locked
+PASS: open -> RF_WEAK_SENSE; locked
+PASS: reset after fault blocks RF

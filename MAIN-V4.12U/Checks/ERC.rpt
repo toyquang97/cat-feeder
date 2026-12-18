@@ -1,0 +1,27 @@
+ERC report (2026-12-18T11:51:30, Encoding UTF8)
+Report includes: Errors, Warnings
+
+***** Sheet /
+
+***** Sheet /Power entry and conversion/
+
+***** Sheet /Controller, USB and board link/
+
+***** Sheet /Motor drive and current sensing/
+
+***** Sheet /Real-time clock/
+
+***** Sheet /Sensor inputs and RFID/
+
+***** Sheet /RF power and filtering/
+
+***** Sheet /RF drive and current sense/
+
+***** Sheet /Envelope detector and FDX-B slicer/
+
+***** Sheet /Motor guard/
+
+ ** ERC messages: 0  Errors 0  Warnings 0
+
+ ** Ignored checks:
+    - SPICE model issue

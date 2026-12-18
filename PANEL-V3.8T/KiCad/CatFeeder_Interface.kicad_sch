@@ -1,0 +1,320 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "664994f0-7d77-5534-9d71-45e2c4c77e15")
+	(paper "A4")
+	(title_block
+		(title "Interface board")
+		(date "2026-12-18")
+		(rev "3.8T")
+		(company "Cat Feeder   /   Interface Board")
+		(comment 1 "PCB Rev. 3.8T")
+	)
+	(lib_symbols)
+	(wire
+		(pts
+			(xy 101.6 76.2) (xy 191.77 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "05dca52e-f98e-5eaf-a41d-ed9b71535d0e")
+	)
+	(wire
+		(pts
+			(xy 101.6 127) (xy 191.77 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "267e6f5e-2642-592d-8079-5745f3c120cb")
+	)
+	(wire
+		(pts
+			(xy 101.6 50.8) (xy 191.77 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "27c98c85-813f-51c7-a978-d80d0b53cc20")
+	)
+	(wire
+		(pts
+			(xy 101.6 63.5) (xy 191.77 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "546937a1-351a-5a2c-989f-6e4f1e06a26b")
+	)
+	(wire
+		(pts
+			(xy 101.6 88.9) (xy 191.77 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7bbe312f-4f9b-5e3c-be92-1d3aecb5a6d5")
+	)
+	(wire
+		(pts
+			(xy 101.6 101.6) (xy 191.77 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b99fb8c2-b232-57e2-9174-74cc8a49c82c")
+	)
+	(wire
+		(pts
+			(xy 101.6 114.3) (xy 191.77 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c0276cb2-d337-561f-b95d-4e5fa4143513")
+	)
+	(sheet
+		(at 31.75 38.1)
+		(size 69.85 101.6)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "acc31c15-b47d-56db-bfb7-2572e866f142")
+		(property "Sheetname" "Display, touch and status LED"
+			(at 31.75 35.941 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.4 1.4)
+				)
+				(justify left)
+			)
+		)
+		(property "Sheetfile" "01_Panel.kicad_sch"
+			(at 31.75 141.859 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ES_I2C_CLK" bidirectional
+			(at 101.6 50.8 0)
+			(uuid "b903973e-aa82-575b-b8b9-9e5c79fc7678")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "ES_I2C_SDA" bidirectional
+			(at 101.6 63.5 0)
+			(uuid "41ffb938-ec2a-5b0a-89c0-e4b77a7a4727")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "CODEC_I2S0_MCLK" output
+			(at 101.6 76.2 0)
+			(uuid "ff670f89-e3e8-5af1-9744-2e281dfb8012")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "CODEC_I2S0_SCLK" bidirectional
+			(at 101.6 88.9 0)
+			(uuid "e64d6768-4ddc-5196-ab72-c3ed989f40b2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "CODEC_I2S0_LRCK" bidirectional
+			(at 101.6 101.6 0)
+			(uuid "6eb662dd-53f8-5eaf-a035-885052a2e925")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "CODEC_I2S0_DSDIN" output
+			(at 101.6 114.3 0)
+			(uuid "335e7009-271f-5e57-bad3-b01dcb11ae75")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "CODEC_I2S0_ASDOUT" input
+			(at 101.6 127 0)
+			(uuid "ffe9b7f4-21a0-5e3b-b23f-d0ce0c433568")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "CatFeeder_Interface"
+				(path "/664994f0-7d77-5534-9d71-45e2c4c77e15"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 191.77 38.1)
+		(size 69.85 101.6)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "b18cb94b-2805-5650-8b64-1eed93c9255d")
+		(property "Sheetname" "Audio codec and speaker"
+			(at 191.77 35.941 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.4 1.4)
+				)
+				(justify left)
+			)
+		)
+		(property "Sheetfile" "02_Audio.kicad_sch"
+			(at 191.77 141.859 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ES_I2C_CLK" bidirectional
+			(at 191.77 50.8 180)
+			(uuid "277b74db-4557-5bf3-883b-a609669d5fba")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "ES_I2C_SDA" bidirectional
+			(at 191.77 63.5 180)
+			(uuid "794d9545-1548-53b6-8917-9ec97a6ce201")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CODEC_I2S0_MCLK" input
+			(at 191.77 76.2 180)
+			(uuid "49aa27d4-f2df-55c7-9ad2-f505009e340e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CODEC_I2S0_SCLK" bidirectional
+			(at 191.77 88.9 180)
+			(uuid "773e9c85-9875-548c-bb5a-57a84fa7724e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CODEC_I2S0_LRCK" bidirectional
+			(at 191.77 101.6 180)
+			(uuid "7a1dc8b2-a664-521d-8e14-852337d9c7db")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CODEC_I2S0_DSDIN" input
+			(at 191.77 114.3 180)
+			(uuid "10d13984-aa2e-5f59-a21e-16b752694b72")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CODEC_I2S0_ASDOUT" output
+			(at 191.77 127 180)
+			(uuid "cbe46973-8442-53d0-8de7-969d3db21473")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "CatFeeder_Interface"
+				(path "/664994f0-7d77-5534-9d71-45e2c4c77e15"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

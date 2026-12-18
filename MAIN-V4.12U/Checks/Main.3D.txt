@@ -1,0 +1,16 @@
+MAIN 4.12U 5V   /   KiCad GLB, nominal geometry
+PCB SHA256 90996e1c40b90dd24a49a8c186f39fa9feb2c4f79a6bf7b2d8dbd8c47d1c3703
+261 fitted parts, 33930 pairs of model bounds. Dimensions in mm.
+Overlapping bounds with no mesh intersections and calculated gap
+[('BAT1', 'C20', 1.398), ('BAT1', 'J101', 1.4822)]
+C100   [129.28, 1.595, 125.2, 131.28, 2.495, 126.4]   Nearby mesh gaps [('C1', 1.3653), ('C99', 0.71)]
+C130   [148.53, 1.595, 135.45, 150.13, 2.095, 136.25]   Nearby mesh gaps [('R155', 0.8169), ('C9', 0.99)]
+C9   [151.12, 1.595, 134.98, 153.12, 2.495, 136.18]   Nearby mesh gaps [('U103', 1.0702), ('U24', 0.9374)]
+C98   [128.1, 1.595, 122.54, 129.7, 2.095, 123.34]   Nearby mesh gaps [('U23', 0.4476), ('C99', 0.691)]
+C99   [130.25, 1.595, 123.69, 131.85, 2.095, 124.49]   Nearby mesh gaps [('C98', 0.691), ('C100', 0.71)]
+R155   [146.95, 1.595, 133.65, 147.75, 2.095, 135.25]   Nearby mesh gaps [('R156', 0.7), ('U24', 0.75)]
+R156   [145.45, 1.595, 133.65, 146.25, 2.095, 135.25]   Nearby mesh gaps [('C47', 0.7132), ('R155', 0.7)]
+U23   [128.4, 1.595, 119.23, 131.2, 3.145, 122.13]   Nearby mesh gaps [('C98', 0.4476), ('R11', 1.0839)]
+U24   [148.5, 1.595, 132.8, 150.6, 2.29, 134.4]   Nearby mesh gaps [('L1', 0.4861), ('R155', 0.75)]
+
+No manufacturing tolerances, fillet, cable or enclosure included. Check access to TP16 and TP17 on an assembled unit.

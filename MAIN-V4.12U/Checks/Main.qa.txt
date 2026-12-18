@@ -1,0 +1,40 @@
+MAIN V4.12U 5V   /   KiCad 10   /   2 copper layers   /   TOP assembly only
+SHA256 PCB    90996e1c40b90dd24a49a8c186f39fa9feb2c4f79a6bf7b2d8dbd8c47d1c3703
+SHA256 panel  05dab025b90c2a7011c3fd81e7af52fc320dbcab20b8f7753dd58132906b1889  V3.8T (24-pin net and copper check)
+
+Electrical design
+10 schematic sheets, 281 footprints. Project and custom rule files identical to the prior V4.12.
+KiCad ERC 0 errors and 0 warnings. DRC 0 violations, 0 unconnected pads and 0 schematic parity issues.
+Both the stored and refilled copper passed, including the 3 mm TANK clearance rules. Active project checks only.
+See ERC.rpt, DRC.rpt and DRC_stored.rpt for ignored categories. These results do not certify insulation, EMI or hardware operation.
+176 nets, 810 logical pins, 831 physical pads carrying a net. All pads reach their assigned copper sets.
+FB2.1 shares PVDD with Q2.5 and TP1. FB2.2 shares MVDD with C50.1, U8.4 and U9.4. FB2 is populated.
+P1.6 connects to 5V_PROG and D11.2. GPIO6 senses USB VBUS. GPIO9 receives RTC INT. No microSD.
+U21.P3 drives P2.21 RST_LCD with R152 pull-up. Type D panel cable match 24/24 by CAD and assumed cable orientation.
+P2.1 maps to panel P1.1 and P2.4 maps to panel P1.4 (U5.9 to U2.9). Check cable physically before power.
+
+Assembly and CAM
+All 281 footprints on TOP. 261 fitted including C9, 14 test points, four holes and two bare pad arrays.
+BOM and position records match all 261 installed parts. 120 quote groups. 259 fitted locations have LCSC codes.
+C140 and C141 must be matched by full manufacturer part number or consigned. See Assembly/Sourcing.csv.
+Top paste includes FB2, C140 and C141, two openings each. P2 has 24 contacts and four hold-down openings.
+P1 and J101 are through-hole. No B.Paste. U101.9 and U107.9 have masked bottom copper heat spreaders.
+80 x 100 mm nominal, 1.6 mm PCB. Two copper layers, 544 vias, 575 plated and 4 non-plated holes.
+Check via treatment in U2 pad 17, part rotations, BAT1 tolerances, cable folds and enclosure. See Main.3D.txt.
+
+USB-C system supply
+CN4 VBUS_C feeds AP22811A U23.4 and U23.5, protected by U6, sensed upstream by R150 and R151.
+U23.1, C99, C100, C130 and TPS2116 U24.6 share USB_SW. Open-drain U23.3 and U24.8 intentionally unused.
+U2.14, C8.1, L1.2 and R12.1 are on the buck side of the mux with U24.3, U24.5 and R155.1.
+47k/15k divider on PR1 for priority. U24.2 and U24.7 to TP4, D10 anode, P2.1/2/23/24 and CN9/10/12 pin 3.
+P1.6 feeds the logic rail through D11 only. VBUS_C, USB_SW, 5V_BUCK, 5V and V_LOGIC_IN are distinct nets.
+C9 now fitted after the mux. Five new references U24, C100, C130, R155, R156. D13 removed.
+255 retained fitted component positions and rotations preserved. Local VRAW, Q103 drain and BB_DATA copper adjusted.
+Assigned PCB pad nets verified against 810 schematic pins. Connected copper sets checked for all 831 assigned pads.
+259 SMT sites in stencil. No paste on test pads. Pin 1 of U24 at upper right in board view from TOP.
+USB_drop_estimate.csv is a DC model of positive traces only with example loads. Assumptions in README.md.
+No physical measurements of input current, backfeed, switching, reset, temperature, USB compliance or LCD operation.
+See USB_bench.csv. Firmware and RF components unchanged. No measured range or insulation qualification.
+
+CN8 OPEN SW = LS1 via R57 to U11.D (14). CN11 CLOSE SW = LS2 via R61 to U11.E (3).
+Both connectors use 1 SIG, 2 GND. Electrical nets and connector placement preserved. Check mechanical direction on the actual assembly.

@@ -1,0 +1,10 @@
+﻿inputs,U24_expected,logic_possible,TP4_panel_IR_expected,VBUS_GPIO6_expected,VBUS_V,C100_USB_SW_V,C8_BUCK_V,TP4_SYS_V,TP6_3V3_V,P2_5V_V,P2_3V3_V,CN9_3_V,CN10_3_V,CN12_3_V,P1_6_V,USB_load_A,USB_reverse_uA,BUCK_reverse_uA,P1_reverse_uA,inrush_mA,min_TP4_V,min_TP6_V,U23_C,U24_C,reset,result
+CN4,USB,D10,ON,HIGH,,,,,,,,,,,,,,,,,,,,,,NOT MEASURED
+J101 + CN1 ON,BUCK,D10,ON,LOW,,,,,,,,,,,,,,,,,,,,,,NOT MEASURED
+J101 + CN1 OFF + CN4,USB,D10,ON,HIGH,,,,,,,,,,,,,,,,,,,,,,NOT MEASURED
+J101 + CN1 ON + CN4,BUCK,D10,ON,HIGH,,,,,,,,,,,,,,,,,,,,,,NOT MEASURED
+P1.6,OFF,D11,OFF,LOW,,,,,,,,,,,,,,,,,,,,,,NOT MEASURED
+CN4 + P1.6,USB,D10/D11,ON,HIGH,,,,,,,,,,,,,,,,,,,,,,NOT MEASURED
+J101 + CN1 ON + P1.6,BUCK,D10/D11,ON,LOW,,,,,,,,,,,,,,,,,,,,,,NOT MEASURED
+J101 + CN1 ON + CN4 + P1.6,BUCK,D10/D11,ON,HIGH,,,,,,,,,,,,,,,,,,,,,,NOT MEASURED
+None,OFF,OFF,OFF,LOW,,,,,,,,,,,,,,,,,,,,,,NOT MEASURED
